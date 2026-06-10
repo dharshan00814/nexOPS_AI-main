@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexOps IQ - Premium Futuristic Startup</title>
+  <meta name="description" content="Building Future Technology: Websites, Apps, DevOps, Cloud, and Automation.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Three.js for 3D elements -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --background: #030303;
+      --foreground: #ffffff;
+      --brand-blue: #0066ff;
+      --brand-cyan: #00f0ff;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-space {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Glassmorphism Classes */
+    .glass {
+      background: rgba(6, 8, 20, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+    
+    .neon-border {
+      box-shadow: 0 0 10px rgba(0, 102, 255, 0.3), inset 0 0 10px rgba(0, 102, 255, 0.3);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+    }
+    
+    .neon-box {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(to right, #00f0ff, #0066ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030303;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--brand-blue);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--brand-cyan);
+    }
+
+    /* Custom cursor glow */
+    #custom-cursor-dot {
+      width: 16px;
+      height: 16px;
+      background-color: var(--brand-cyan);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10000;
+      transition: width 0.2s, height 0.2s;
+      mix-blend-mode: screen;
+    }
+
+    #custom-cursor-ring {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--brand-cyan);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#030303',
+              navy: '#060814',
+              blue: '#0066ff',
+              cyan: '#00f0ff',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased min-h-screen relative selection:bg-brand-cyan/30 selection:text-white">
+
+  <!-- Custom Cursor Elements -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- Boot Loader -->
+  <div id="boot-loader" class="fixed inset-0 z-[10000] bg-brand-black flex flex-col justify-center items-center font-mono text-brand-cyan">
+    <div class="w-full max-w-2xl px-6">
+      <div id="boot-console" class="space-y-2 text-sm md:text-base">
+        <!-- Lines will be dynamically appended here -->
+      </div>
+      <div class="mt-2 w-3 h-5 bg-brand-cyan animate-pulse inline-block align-middle"></div>
+    </div>
+    <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+      <div class="w-64 h-1 bg-gray-800 rounded overflow-hidden">
+        <div id="boot-progress" class="h-full bg-brand-cyan w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas Backgrounds -->
+  <div class="fixed inset-0 z-[-1] overflow-hidden bg-brand-black">
+    <canvas id="particles-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <div id="three-canvas-container" class="absolute inset-0 w-full h-full"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,rgba(3,3,3,0.8)_80%,#030303_100%)]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="flex items-center gap-2 group">
+          <div class="relative flex items-center justify-center w-10 h-10 rounded-lg bg-brand-black border border-brand-cyan/50 group-hover:border-brand-cyan transition-all duration-300">
+            <i data-lucide="terminal" class="w-5 h-5 text-brand-cyan"></i>
+          </div>
+          <span class="font-orbitron font-bold text-xl tracking-wider text-white group-hover:text-brand-cyan transition-colors">
+            NEXOPS<span class="text-brand-blue">_IQ</span>
+          </span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#" class="font-inter text-sm font-medium tracking-wide text-brand-cyan hover:text-white transition-colors">Home</a>
+          <a href="#about" class="font-inter text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-colors">About</a>
+          <a href="#projects" class="font-inter text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-colors">Projects</a>
+          <a href="#members" class="font-inter text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-colors">Team</a>
+          <a href="#contact" class="font-inter text-sm font-medium tracking-wide text-gray-400 hover:text-white transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20">
+    <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="mb-8">
+        <span class="inline-block px-4 py-2 text-xs font-mono text-brand-cyan border border-brand-cyan/30 rounded-full bg-brand-cyan/5 tracking-widest uppercase">
+          Static Shell Active
+        </span>
+      </div>
+      
+      <!-- Typewriter Container -->
+      <div class="font-mono text-left space-y-4 max-w-3xl mx-auto">
+        <div class="text-xl md:text-3xl lg:text-4xl font-orbitron font-bold text-white tracking-widest neon-text mb-4">
+          <span class="text-brand-blue mr-4">&gt;</span><span id="typewriter-1"></span>
+        </div>
+        <div class="text-xl md:text-3xl lg:text-4xl text-gray-300 mb-6">
+          <span class="text-brand-blue mr-4">$</span><span id="typewriter-2"></span>
+        </div>
+        <div class="text-brand-cyan text-sm md:text-lg opacity-80">
+          <span class="text-brand-blue mr-4">#</span><span id="typewriter-3"></span>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#projects" class="group relative inline-flex items-center gap-2 px-8 py-4 bg-brand-blue text-white font-inter font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,102,255,0.5)]">
+          <span class="relative z-10">Explore Projects</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 transition-transform group-hover:translate-x-1"></i>
+        </a>
+        <a href="#contact" class="group inline-flex items-center gap-2 px-8 py-4 border border-white/20 text-white font-inter font-semibold rounded-lg transition-all duration-300 hover:border-brand-cyan/50 hover:bg-brand-cyan/5">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS Scripts & Logic -->
+  <script>
+    // Custom Cursor tracking
+    const dot = document.getElementById("custom-cursor-dot");
+    const ring = document.getElementById("custom-cursor-ring");
+    
+    document.addEventListener("mousemove", (e) => {
+      dot.style.left = `${e.clientX}px`;
+      dot.style.top = `${e.clientY}px`;
+      
+      gsap.to(ring, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.15,
+        ease: "power2.out",
+        left: 0,
+        top: 0
+      });
+    });
+
+    document.querySelectorAll("a, button").forEach(elem => {
+      elem.addEventListener("mouseenter", () => {
+        dot.style.width = '8px';
+        dot.style.height = '8px';
+        ring.style.width = '72px';
+        ring.style.height = '72px';
+        ring.style.backgroundColor = 'rgba(0, 240, 255, 0.1)';
+      });
+      elem.addEventListener("mouseleave", () => {
+        dot.style.width = '16px';
+        dot.style.height = '16px';
+        ring.style.width = '48px';
+        ring.style.height = '48px';
+        ring.style.backgroundColor = 'transparent';
+      });
+    });
+
+    // Bootloader Simulation
+    const bootSequence = [
+      "NEXOPS IQ STATIC CORE BOOTING...",
+      "LOAD_ASSETS... SUCCESS",
+      "RENDER_3D_CANVAS... SUCCESS",
+      "READY... ENJOY THE STATIC PRESENTATION"
+    ];
+    
+    const consoleDiv = document.getElementById("boot-console");
+    const progress = document.getElementById("boot-progress");
+    const bootLoader = document.getElementById("boot-loader");
+    
+    let lineIdx = 0;
+    function printNextLine() {
+      if (lineIdx < bootSequence.length) {
+        const line = document.createElement("div");
+        line.innerHTML = `<span class="text-gray-500 mr-2">[${new Date().toLocaleTimeString()}]</span>${bootSequence[lineIdx]}`;
+        consoleDiv.appendChild(line);
+        lineIdx++;
+        progress.style.width = `${(lineIdx / bootSequence.length) * 100}%`;
+        setTimeout(printNextLine, 400);
+      } else {
+        setTimeout(() => {
+          gsap.to(bootLoader, {
+            opacity: 0,
+            duration: 0.8,
+            onComplete: () => {
+              bootLoader.style.display = "none";
+              startTypewriter();
+            }
+          });
+        }, 500);
+      }
+    }
+    
+    setTimeout(printNextLine, 500);
+
+    // Typewriter effect
+    const phrases = [
+      "NexOps IQ...",
+      "Building Future Technology...",
+      "Website building • Applications • DevOps • Cloud • Automation • Innovation"
+    ];
+
+    function typeLine(elementId, text, delay, onComplete) {
+      let charIdx = 0;
+      const el = document.getElementById(elementId);
+      function nextChar() {
+        if (charIdx < text.length) {
+          el.textContent += text[charIdx];
+          charIdx++;
+          setTimeout(nextChar, 40);
+        } else if (onComplete) {
+          setTimeout(onComplete, delay);
+        }
+      }
+      nextChar();
+    }
+
+    function startTypewriter() {
+      typeLine("typewriter-1", phrases[0], 200, () => {
+        typeLine("typewriter-2", phrases[1], 200, () => {
+          typeLine("typewriter-3", phrases[2], 0);
+        });
+      });
+    }
+
+    // Lucide Icons Init
+    lucide.createIcons();
+
+    // 2D Particles Canvas Background
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for(let i=0; i<80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        dy: Math.random() * 0.5 + 0.2,
+        opacity: Math.random() * 0.5 + 0.1
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      
+      // Grid lines
+      ctx.strokeStyle = "rgba(255,255,255,0.02)";
+      ctx.lineWidth = 1;
+      const step = 50;
+      for (let x=0; x<canvas.width; x+=step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y=0; y<canvas.height; y+=step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Particles
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(0, 240, 255, ${p.opacity})`;
+        ctx.fill();
+        p.y -= p.dy;
+        if (p.y < 0) {
+          p.y = canvas.height;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Three.js Floating 3D Shapes
+    const container = document.getElementById("three-canvas-container");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const geo = new THREE.IcosahedronGeometry(1.2, 0);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x00f0ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.2
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    camera.position.z = 5;
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animateThree() {
+      requestAnimationFrame(animateThree);
+      mesh.rotation.x += 0.005;
+      mesh.rotation.y += 0.007;
+      renderer.render(scene, camera);
+    }
+    animateThree();
+  </script>
+</body>
+</html>
